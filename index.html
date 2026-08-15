@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal do Técnico</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0968d8">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">PT</div>
+      <h1>Portal do Técnico</h1>
+      <p>Acesso ao painel de atendimento</p>
+      <form id="loginForm">
+        <label>Usuário</label>
+        <input id="loginUser" value="admin" autocomplete="username" required>
+        <label>Senha</label>
+        <input id="loginPass" type="password" value="1234" autocomplete="current-password" required>
+        <button class="primary full" type="submit">Entrar</button>
+      </form>
+      <small>Demo local: admin / 1234</small>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">PT</div>
+        <div><strong>Portal Técnico</strong><small>Central de atendimento</small></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-page="anydesk"><span>🖥</span> AnyDesk</button>
+        <button class="nav-item" data-page="chamados"><span>☎</span> Chamados</button>
+        <button class="nav-item" data-page="certificados"><span>▣</span> Certificados</button>
+        <button class="nav-item" data-page="bloqueados"><span>🔒</span> Bloqueados</button>
+        <button class="nav-item" data-page="integrador"><span>🔗</span> Integrador</button>
+        <button class="nav-item" data-page="clientes"><span>♙</span> Clientes</button>
+        <button class="nav-item" data-page="usuarios"><span>⚙</span> Usuários</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="themeBtn" class="nav-item"><span>☾</span> Aparência</button>
+        <button id="logoutBtn" class="nav-item danger"><span>↪</span> Sair</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn mobile-only">☰</button>
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <span id="pageSubtitle">Visão geral do portal</span>
+        </div>
+        <div class="top-actions">
+          <button id="notificationBtn" class="icon-btn">🔔<i id="notificationDot"></i></button>
+          <div class="user">
+            <div class="avatar">L</div>
+            <div><strong>Lucas</strong><small>Administrador</small></div>
+          </div>
+        </div>
+      </header>
+
+      <section id="content" class="content"></section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Novo cadastro</h3>
+        <button id="modalClose" class="icon-btn">×</button>
+      </div>
+      <form id="modalForm"></form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
+</body>
+</html>
